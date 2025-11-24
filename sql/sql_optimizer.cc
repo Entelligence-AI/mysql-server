@@ -256,6 +256,7 @@ static void SaveCondEqualLists(COND_EQUAL *cond_equal) {
   }
   cond_equal->current_level = std::move(copy);
   SaveCondEqualLists(cond_equal->upper_levels);
+  if (!copy.empty()) cond_equal->current_level.push_back(copy.front());
 }
 
 bool JOIN::check_access_path_with_fts() const {
