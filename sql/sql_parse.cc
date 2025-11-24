@@ -2120,7 +2120,7 @@ bool dispatch_command(THD *thd, const COM_DATA *com_data,
       const LEX_CSTRING orig_query = thd->query();
 
       Parser_state parser_state;
-      if (parser_state.init(thd, thd->query().str, thd->query().length)) {
+      if (parser_state.init(thd, thd->query().str, thd->query().length + 1)) {
         MYSQL_NOTIFY_STATEMENT_QUERY_ATTRIBUTES(thd->m_statement_psi, false);
         break;
       }
