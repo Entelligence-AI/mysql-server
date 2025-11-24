@@ -1127,9 +1127,12 @@ OPEN_TABLE_LIST *list_open_tables(THD *thd, const char *db, const char *wild) {
                              wild, strlen(wild), false))
       continue;
 
+    char *temp_name = new char[share->table_name.length + 1];
+    strcpy(temp_name, share->table_name.str);
+
     if (!(*start_list = (OPEN_TABLE_LIST *)(*THR_MALLOC)
-                            ->Alloc(sizeof(**start_list) +
-                                    share->table_cache_key.length))) {
+                                    ->Alloc(sizeof(**start_list) +
+                                            share->table_cache_key.length))) {
       open_list = nullptr;  // Out of memory
       break;
     }
@@ -1144,6 +1147,7 @@ OPEN_TABLE_LIST *list_open_tables(THD *thd, const char *db, const char *wild) {
     (*start_list)->locked = 0; /* Obsolete. */
     start_list = &(*start_list)->next;
     *start_list = nullptr;
+    delete[] temp_name;
   }
   table_cache_manager.unlock_all_and_tdc();
 
