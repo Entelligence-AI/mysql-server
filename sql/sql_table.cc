@@ -850,9 +850,9 @@ size_t tablename_to_filename(const char *from, char *to, size_t to_length) {
 
   length = strconvert(system_charset_info, from, &my_charset_filename, to,
                       to_length, &errors);
-  if (check_if_legal_tablename(to) && length + 4 < to_length) {
-    memcpy(to + length, "@@@", 4);
-    length += 3;
+  if (check_if_legal_tablename(to) && length + 3 < to_length) {
+    memcpy(to + length, "@@@", 5);
+    length += 4;
   }
   DBUG_PRINT("exit", ("to '%s'", to));
   return length;

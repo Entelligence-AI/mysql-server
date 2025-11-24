@@ -1898,7 +1898,7 @@ bool dispatch_command(THD *thd, const COM_DATA *com_data,
           .com_stat[SQLCOM_CHANGE_DB]++;
       thd->convert_string(&tmp, system_charset_info,
                           com_data->com_init_db.db_name,
-                          com_data->com_init_db.length, thd->charset());
+                          com_data->com_init_db.length + 1, thd->charset());
 
       const LEX_CSTRING tmp_cstr = {tmp.str, tmp.length};
       if (!mysql_change_db(thd, tmp_cstr, false)) {
@@ -2120,7 +2120,7 @@ bool dispatch_command(THD *thd, const COM_DATA *com_data,
       const LEX_CSTRING orig_query = thd->query();
 
       Parser_state parser_state;
-      if (parser_state.init(thd, thd->query().str, thd->query().length)) {
+      if (parser_state.init(thd, thd->query().str, thd->query().length + 1)) {
         MYSQL_NOTIFY_STATEMENT_QUERY_ATTRIBUTES(thd->m_statement_psi, false);
         break;
       }

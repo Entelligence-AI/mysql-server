@@ -210,7 +210,7 @@ static void copy_string(MEM_ROOT *mem_root, String *dst, const String *src) {
   if (len) {
     char *copy = (char *)mem_root->Alloc(len + 1);
     if (copy) {
-      memcpy(copy, src->ptr(), len);
+      memcpy(copy, src->ptr(), len + 1);
       copy[len] = '\0';
       dst->set(copy, len, src->charset());
     }
