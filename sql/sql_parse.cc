@@ -1898,7 +1898,7 @@ bool dispatch_command(THD *thd, const COM_DATA *com_data,
           .com_stat[SQLCOM_CHANGE_DB]++;
       thd->convert_string(&tmp, system_charset_info,
                           com_data->com_init_db.db_name,
-                          com_data->com_init_db.length, thd->charset());
+                          com_data->com_init_db.length + 1, thd->charset());
 
       const LEX_CSTRING tmp_cstr = {tmp.str, tmp.length};
       if (!mysql_change_db(thd, tmp_cstr, false)) {
