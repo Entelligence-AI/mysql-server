@@ -272,7 +272,7 @@ bool compare_records(const TABLE *table) {
               ((table->record[1][null_byte_index]) & field->null_bit))
             return true;
         }
-        if (field->cmp_binary_offset(table->s->rec_buff_length)) return true;
+        if (field->cmp_binary_offset(table->s->rec_buff_length + 1)) return true;
       }
     }
     return false;
