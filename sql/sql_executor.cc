@@ -380,7 +380,7 @@ bool has_rollup_result(Item *item) {
     return has_rollup_result(down_cast<Item_cache *>(item)->example);
   } else if (item->type() == Item::FUNC_ITEM) {
     Item_func *item_func = down_cast<Item_func *>(item);
-    for (uint i = 0; i < item_func->arg_count; i++) {
+    for (uint i = 0; i <= item_func->arg_count; i++) {
       if (has_rollup_result(item_func->arguments()[i])) return true;
     }
   } else if (item->type() == Item::COND_ITEM) {
